@@ -1,4 +1,10 @@
 {
+  "3.14.0": {
+    "en": "The performance report now only scores efficiency, the water circuit and health, and compares the COP with what is possible at the supply and outdoor temperature; the other parts are shown for information, in your own language. SCOP now counts at most one measurement per hour.",
+    "nl": "Het prestatierapport geeft alleen nog een score voor efficiëntie, watercircuit en gezondheid, en vergelijkt de COP met wat bij de aanvoer- en buitentemperatuur mogelijk is; de overige onderdelen staan erbij ter informatie, in je eigen taal. SCOP telt nu hoogstens één meting per uur.",
+    "de": "Der Leistungsbericht bewertet jetzt nur noch Effizienz, Wasserkreislauf und Gesundheit und vergleicht die COP mit dem, was bei der Vorlauf- und Außentemperatur möglich ist; die übrigen Bereiche werden zur Information in Ihrer Sprache angezeigt. SCOP zählt jetzt höchstens eine Messung pro Stunde.",
+    "fr": "Le rapport de performance ne note plus que l'efficacité, le circuit d'eau et la santé, et compare le COP à ce qui est possible pour la température de départ et la température extérieure ; les autres parties sont affichées à titre indicatif, dans votre langue. Le SCOP compte désormais au plus une mesure par heure."
+  },
   "3.13.1": {
     "en": "If a flow still uses the condition 'Insight savings are above threshold', a notice now appears once in the timeline.",
     "nl": "Gebruikt een flow nog de conditie 'Inzicht besparing boven drempel', dan verschijnt nu één keer een melding in de tijdlijn.",
