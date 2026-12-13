@@ -55,19 +55,28 @@ needed for daily operation.
 
 For the full setup procedure for connecting the heat pump via a Modbus TCP gateway, see [docs/setup](docs/setup/README.md).
 
+## Homey Flows
+
+The [Aurora I/II Modbus Flow card catalog](https://github.com/hhi/org.hhi.adlar-heatpump/blob/main/docs/setup/guide/flow-catalog/aurora-i-ii.nl.md)
+(Dutch) lists triggers, conditions and actions with their options and capability IDs.
+
 ## Local Dashboards
 
-Open the dashboards from a browser on the same local network as Homey:
+In Homey, open the heat pump's device settings and go to **Local Dashboards**.
+**Live monitoring address** shows the full URL, including the port. Copy it
+into a browser on the same local network as Homey. To change the port, edit
+**Dashboard port** and save the settings. Then copy the updated address.
 
-- `http://<homey-ip>:8090/` — live read-only dashboard with current heat pump values
-- `http://<homey-ip>:8090/interactive` — interactive dashboard: live sensor overview with COP, temperatures, compressor and flow; write setpoints directly from the browser
-- `http://<homey-ip>:8090/live` — live capability dashboard: all device capabilities grouped by category (Status, Temperatures, Power, COP, Mechanical, etc.) with icons and a separate Diagnostics section
-- `http://<homey-ip>:8090/expert` — expert register dashboard with Modbus addresses, P/L parameter IDs and live read/write tools
-- `http://<homey-ip>:8090/changelog` — per-register change log: change count, average interval and recommended poll group for every observed Modbus register
-- `http://<homey-ip>:8090/heating-curve` — DIY heating curve editor
+The default port is `8090`. Use the paths below with the address shown in Homey.
 
-Replace `<homey-ip>` with the IP address of your Homey Pro. Use the expert dashboard with care: writable Modbus registers can change heat pump behaviour.
-The default dashboard port is `8090`; if you changed the Dashboard port setting, use that port in the URL instead.
+- `/` shows current heat pump readings.
+- `/interactive` shows live readings for COP, temperatures, compressor and flow, and lets you set target temperatures.
+- `/live` groups device capabilities by category and includes a Diagnostics section.
+- `/expert` shows Modbus addresses and P/L parameter IDs with read and write tools.
+- `/changelog` shows the change count, average interval and recommended poll group for each observed register.
+- `/heating-curve` opens the DIY heating curve editor.
+
+Use the expert dashboard with care. Writing to Modbus registers can change heat pump behaviour.
 
 ## Device Settings
 
@@ -75,6 +84,7 @@ The default dashboard port is `8090`; if you changed the Dashboard port setting,
 - TCP port
 - Modbus Unit ID
 - Dashboard port (default `8090`)
+- Live monitoring address (full dashboard URL, filled in by the app)
 - Superfast, fast, medium and slow polling intervals
 - Log level
 
