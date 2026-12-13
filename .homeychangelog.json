@@ -1,4 +1,10 @@
 {
+  "3.16.1": {
+    "en": "New setting: maximum valid COP (default 8.0); COP values above it are marked as outliers. In live monitoring, the process diagram now draws the heating curve correctly and on the same temperature scale as the operating point, and flow, PWM and temperature difference stay readable on a narrow screen.",
+    "nl": "Nieuwe instelling: maximale geldige COP (standaard 8,0); COP-waarden daarboven worden als uitschieter gemarkeerd. In live monitoring tekent het processchema de stooklijn nu correct en op dezelfde temperatuurschaal als het werkpunt, en blijven debiet, PWM en temperatuurverschil ook op een smal scherm leesbaar.",
+    "de": "Neue Einstellung: maximaler gültiger COP (Standard 8,0); COP-Werte darüber werden als Ausreißer markiert. Im Live-Monitoring zeichnet das Prozessschema die Heizkurve jetzt korrekt und auf derselben Temperaturskala wie den Arbeitspunkt, und Durchfluss, PWM und Temperaturdifferenz bleiben auch auf einem schmalen Bildschirm lesbar.",
+    "fr": "Nouveau réglage : COP maximum valide (8,0 par défaut) ; les valeurs de COP supérieures sont signalées comme aberrantes. Dans la surveillance en direct, le schéma de processus trace désormais correctement la courbe de chauffe, sur la même échelle de température que le point de fonctionnement, et le débit, le PWM et l'écart de température restent lisibles sur un écran étroit."
+  },
   "3.16.0": {
     "en": "Wind correction now works only in the positional control mode and compares the wind with the average of the past 7 days: more wind than average gives a slightly higher supply temperature, less wind a slightly lower one. New setting: wind sensitivity of the house (sheltered, average or exposed).",
     "nl": "Windcorrectie werkt nu alleen in de positionele regelmodus en vergelijkt de wind met het gemiddelde van de afgelopen 7 dagen: meer wind dan gemiddeld geeft een iets hogere aanvoertemperatuur, minder wind een iets lagere. Nieuwe instelling: windgevoeligheid van de woning (beschut, gemiddeld of onbeschut).",
