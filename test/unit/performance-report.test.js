@@ -154,8 +154,11 @@ for (const driver of DRIVERS) {
   });
 
   test(`${driver}: health recommendations name the cause`, () => {
-    const fault = createReport(driver, { adlar_connection_active: true, adlar_fault: 'E03' }, 'en');
-    assert.ok(fault.recommendations.some((r) => r.includes('Fault code E03')), fault.recommendations.join(' | '));
+    const fault = createReport(driver, {
+      adlar_connection_active: true, adlar_fault: 2, adlar_fault_active: 'Wrong phase; IPM overcurrent',
+    }, 'en');
+    assert.strictEqual(fault.scores.health.score, 75);
+    assert.ok(fault.recommendations.some((r) => r.includes('Active faults: Wrong phase; IPM overcurrent')), fault.recommendations.join(' | '));
     assert.ok(!fault.recommendations.some((r) => r.includes('connection interruptions')));
 
     const disconnects = createReport(driver, { adlar_connection_active: true, adlar_daily_disconnect_count: 8 }, 'en');

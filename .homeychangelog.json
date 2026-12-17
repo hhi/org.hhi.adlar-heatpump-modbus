@@ -1,4 +1,10 @@
 {
+  "3.16.4": {
+    "en": "The latest COP measurement is preserved after an app restart. Energy Flow thresholds, COP cards, weather and wind advice, building insights and daily performance reports have been fixed, including signed values in the register change log.",
+    "nl": "De laatste COP-meting blijft bewaard na een app-herstart. Energiedrempels in Flows, COP-kaarten, weer- en windadvies, gebouwinzichten en dagelijkse prestatierapporten zijn gecorrigeerd, inclusief negatieve waarden in het registerwijzigingslog.",
+    "de": "Der letzte COP-Messwert bleibt nach einem Neustart der App erhalten. Energieschwellen in Flows, COP-Karten, Wetter- und Windempfehlungen, Gebäudeerkenntnisse und tägliche Leistungsberichte wurden korrigiert, einschließlich negativer Werte im Registeränderungsprotokoll.",
+    "fr": "La dernière mesure du COP est conservée après un redémarrage de l’application. Les seuils d’énergie dans les Flows, les cartes COP, les conseils météo et de vent, les informations sur le bâtiment et les rapports de performance quotidiens ont été corrigés, y compris les valeurs négatives dans le journal des registres."
+  },
   "3.16.1": {
     "en": "New setting: maximum valid COP (default 8.0); COP values above it are marked as outliers. In live monitoring, the process diagram now draws the heating curve correctly and on the same temperature scale as the operating point, and flow, PWM and temperature difference stay readable on a narrow screen.",
     "nl": "Nieuwe instelling: maximale geldige COP (standaard 8,0); COP-waarden daarboven worden als uitschieter gemarkeerd. In live monitoring tekent het processchema de stooklijn nu correct en op dezelfde temperatuurschaal als het werkpunt, en blijven debiet, PWM en temperatuurverschil ook op een smal scherm leesbaar.",

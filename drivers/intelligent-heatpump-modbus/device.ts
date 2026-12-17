@@ -354,8 +354,8 @@ class AdlarModbusDevice extends Homey.Device {
 
   async onUninit() {
     this.logger.info('Device uninitializing');
-    await this._saveCOPData();
     await this._destroyCoordinator();
+    await this._saveCOPData();
     this._destroyCOPCalculators();
   }
 
@@ -695,7 +695,8 @@ class AdlarModbusDevice extends Homey.Device {
 
     // COP
     if (from('superfast', 'fast')) {
-      this.copService?.processSnapshot(snap, set);
+      this.copService?.processSnapshot(snap, set)
+        .catch((error) => this.logger.error('Failed to update COP from Modbus snapshot:', error));
     }
 
     // Mechanical sensors
