@@ -140,3 +140,15 @@ test('service: the old α learning store values are removed', async () => {
   assert.ok(!('wind_learned_alpha' in store));
   assert.ok(!('wind_learning_count' in store));
 });
+
+test('a running service immediately uses a fresh Flow reading and falls back when it expires', () => {
+  const device = mockDevice({ wind: 7 });
+  device.hasCapability = () => true;
+  device.getCapabilityValue = () => 25;
+  const service = createService(device);
+  assert.strictEqual(service.getWindSpeed(), 7);
+  device.store.external_wind_speed_timestamp = Date.now();
+  assert.strictEqual(service.getWindSpeed(), 25);
+  device.store.external_wind_speed_timestamp -= 3600000;
+  assert.strictEqual(service.getWindSpeed(), 7);
+});

@@ -12,10 +12,10 @@ for (const driver of ['modbus', 'aurora3']) {
   const { ModbusCOPService } = require(modulePath);
   const { DashboardService } = require(path.join(__dirname, `../../.homeybuild/lib/${driver}/services/dashboard-service.js`));
 
-  test(`${driver}: expired external power and flow fall back, an explicit zero does not`, () => {
+  test(`${driver}: expired external power and flow fall back, an explicit zero does not`, async () => {
     let fresh = true;
     let externalPower = 1420;
-    const service = Object.create(ModbusCOPService.prototype);
+    const service = new ModbusCOPService({ device: { homey: {} } });
     service.device = {
       hasCapability: () => true,
       getSetting: () => true,
@@ -38,15 +38,15 @@ for (const driver of ['modbus', 'aurora3']) {
     externalPower = 0;
     assert.equal(service.gatherDeviceDataSources(snapshot).electricalPower, 0);
     const values = {};
-    service.processSnapshot(snapshot, (id, value) => {
+    await service.processSnapshot(snapshot, (id, value) => {
       values[id] = value;
     });
     assert.equal(values.adlar_cop, null);
     assert.match(values.adlar_cop_method, /insufficient_data/);
   });
 
-  test(`${driver}: outlier becomes unknown and does not enter COP averages`, () => {
-    const service = Object.create(ModbusCOPService.prototype);
+  test(`${driver}: outlier becomes unknown and does not enter COP averages`, async () => {
+    const service = new ModbusCOPService({ device: { homey: {} } });
     service.device = {
       hasCapability: () => true,
       getSetting: () => true,
@@ -58,7 +58,7 @@ for (const driver of ['modbus', 'aurora3']) {
       throw new Error('Rejected measurement entered averages');
     };
     const values = {};
-    service.processSnapshot({
+    await service.processSnapshot({
       power: { inputPowerKw: 0.49, derivedPowerKw: 0.49 },
       sensors: {
         inletT6: { value: 25 },
@@ -98,9 +98,9 @@ for (const driver of ['modbus', 'aurora3']) {
   });
 }
 
-test('Aurora II applies the current device COP limit to each new measurement', () => {
+test('Aurora II applies the current device COP limit to each new measurement', async () => {
   const { ModbusCOPService } = require('../../.homeybuild/lib/modbus/services/modbus-cop-service');
-  const service = Object.create(ModbusCOPService.prototype);
+  const service = new ModbusCOPService({ device: { homey: {} } });
   let limit;
   service.device = {
     getSetting: (id) => (id === 'cop_max_threshold' ? limit : null),
@@ -121,7 +121,7 @@ test('Aurora II applies the current device COP limit to each new measurement', (
   for (const [setting, expected] of [[undefined, null], [8.5, 8.19], [8, null]]) {
     limit = setting;
     const values = {};
-    service.processSnapshot(snapshot, (id, value) => {
+    await service.processSnapshot(snapshot, (id, value) => {
       values[id] = value;
     });
     assert.equal(values.adlar_cop, expected);

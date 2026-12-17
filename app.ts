@@ -2,6 +2,7 @@
 /* eslint-disable node/no-missing-import */
 /* eslint-disable import/extensions */
 import { App } from 'homey';
+import { registerEnergyFlowThresholds } from './lib/shared/energy-flow-thresholds';
 import enableDebugInspector from './app-debug';
 import { SelfHealingRegistry } from './lib/shared/self-healing-registry';
 import { Logger, LogLevel } from './lib/shared/logger';
@@ -240,6 +241,10 @@ class MyApp extends App {
     });
 
     this.registerCopTriggerRunListeners();
+    registerEnergyFlowThresholds(this.homey.flow);
+    this.homey.flow.getDeviceTriggerCard('cop_trend_detected').registerRunListener(async (args, state) => (
+      args.trend_type === 'any' || args.trend_type === state?.trend
+    ));
 
     await this.setDashboardPort(DEFAULT_DASHBOARD_PORT);
 
