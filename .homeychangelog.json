@@ -1,4 +1,10 @@
 {
+  "3.16.7": {
+    "en": "Learned data for COP optimization and defrosting is kept after an app restart or update. Recent PI history is restored after a short interruption.",
+    "nl": "Geleerde gegevens voor COP-optimalisatie en ontdooien blijven bewaard na een app-herstart of update. Recente PI-historie wordt na een korte onderbreking hersteld.",
+    "de": "Gelernte Daten für die COP-Optimierung und Abtauung bleiben nach einem Neustart oder Update der App erhalten. Nach einer kurzen Unterbrechung wird der aktuelle PI-Verlauf wiederhergestellt.",
+    "fr": "Les données apprises pour l’optimisation du COP et le dégivrage sont conservées après un redémarrage ou une mise à jour de l’application. L’historique PI récent est restauré après une courte interruption."
+  },
   "3.16.4": {
     "en": "The latest COP measurement is preserved after an app restart. Energy Flow thresholds, COP cards, weather and wind advice, building insights and daily performance reports have been fixed, including signed values in the register change log.",
     "nl": "De laatste COP-meting blijft bewaard na een app-herstart. Energiedrempels in Flows, COP-kaarten, weer- en windadvies, gebouwinzichten en dagelijkse prestatierapporten zijn gecorrigeerd, inclusief negatieve waarden in het registerwijzigingslog.",
