@@ -1,4 +1,10 @@
 {
+  "3.16.8": {
+    "en": "The Power threshold exceeded trigger now uses the threshold configured in each Flow.",
+    "nl": "De trigger Vermogensdrempel overschreden gebruikt nu de drempel die in elke Flow is ingesteld.",
+    "de": "Der Auslöser Leistungsschwelle überschritten verwendet jetzt den in jedem Flow eingestellten Schwellenwert.",
+    "fr": "Le déclencheur Seuil de puissance dépassé utilise désormais le seuil configuré dans chaque Flow."
+  },
   "3.16.7": {
     "en": "Learned data for COP optimization and defrosting is kept after an app restart or update. Recent PI history is restored after a short interruption.",
     "nl": "Geleerde gegevens voor COP-optimalisatie en ontdooien blijven bewaard na een app-herstart of update. Recente PI-historie wordt na een korte onderbreking hersteld.",
