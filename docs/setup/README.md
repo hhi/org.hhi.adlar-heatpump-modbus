@@ -103,4 +103,6 @@ Als de pagina niet opent:
 3. herstart de app of het apparaat als de dashboardserver nog niet gestart is;
 4. controleer of poort `8090` niet geblokkeerd wordt.
 
+**Toegangscode voor wijzigen:** meekijken kan zonder code. Voor het wijzigen van waarden vraagt het dashboard één keer per browser om de toegangscode. Je vindt die in Homey bij de instellingen van de warmtepomp, onder **Toegangscode live monitoring**. Met **Nieuwe toegangscode maken** vervalt de oude code in alle browsers. Na vijf onjuiste codes wacht het dashboard een minuut. Gebruik de dashboards alleen op een vertrouwd netwerk en stel ze niet open naar internet.
+
 Gebruik het expertdashboard zorgvuldig: schrijfbare Modbus-registers kunnen het gedrag van de warmtepomp wijzigen.

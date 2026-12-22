@@ -1,4 +1,10 @@
 {
+  "3.16.8": {
+    "en": "Changing values through live monitoring now requires the access code from the device settings, once per browser; viewing works without a code. A chosen value no longer jumps back to the old one for a moment.",
+    "nl": "Voor het wijzigen van waarden via live monitoring is nu de toegangscode uit de apparaatinstellingen nodig, één keer per browser; meekijken kan zonder code. Een gekozen waarde springt daar niet meer even terug naar de oude stand.",
+    "de": "Zum Ändern von Werten über Live-Monitoring ist jetzt der Zugangscode aus den Geräteeinstellungen erforderlich, einmal pro Browser; Ansehen ist ohne Code möglich. Ein gewählter Wert springt dort nicht mehr kurz auf den alten Stand zurück.",
+    "fr": "La modification de valeurs via la surveillance en direct nécessite désormais le code d’accès indiqué dans les réglages de l’appareil, une fois par navigateur ; la consultation reste possible sans code. Une valeur choisie ne revient plus brièvement à l’ancienne."
+  },
   "3.16.7": {
     "en": "Learned data for COP optimization and defrosting is kept after an app restart or update. Recent PI history is restored after a short interruption. The Power threshold exceeded trigger now uses the threshold configured in each Flow.",
     "nl": "Geleerde gegevens voor COP-optimalisatie en ontdooien blijven bewaard na een app-herstart of update. Recente PI-historie wordt na een korte onderbreking hersteld. De trigger Vermogensdrempel overschreden gebruikt nu de drempel die in elke Flow is ingesteld.",
