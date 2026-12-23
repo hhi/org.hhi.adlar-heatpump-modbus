@@ -43,7 +43,7 @@ function makeDevice(store = {}) {
   };
 }
 
-test('Modbus restores the last accepted COP and both series without onUninit', async (context) => {
+test('Modbus restores the last accepted COP, the averages and SCOP without onUninit', async (context) => {
   let now = Date.UTC(2026, 11, 17, 9);
   context.mock.method(Date, 'now', () => now);
   const {
@@ -54,7 +54,6 @@ test('Modbus restores the last accepted COP and both series without onUninit', a
   const first = store.latest_cop_measurement.point;
   assert.equal(first.timestamp, now);
   assert.equal(values.adlar_cop, Number(first.cop.toFixed(2)));
-  assert.equal(store.rolling_cop_data.dataPoints.length, 1);
   assert.equal(store.scop_data.dailyData[0][1].measurements.length, 1);
 
   now += 10_000;
@@ -63,12 +62,38 @@ test('Modbus restores the last accepted COP and both series without onUninit', a
   assert.equal(latest.point.timestamp, now);
   assert.notEqual(latest.point.cop, first.cop);
   assert.equal(values.adlar_cop, Number(latest.point.cop.toFixed(2)));
-  assert.deepEqual(store.rolling_cop_data.dataPoints, [first]);
 
+  for (let second = 0; second < 40 * 60; second += 10) {
+    now += 10_000;
+    await running.processSnapshot(measurement, set);
+  }
   const restarted = new ModbusCOPService({ device });
   await restarted.restore();
-  assert.deepEqual(restarted.getCOPDiagnostic(), latest.diagnostic);
+  assert.deepEqual(restarted.getCOPDiagnostic(), store.latest_cop_measurement.diagnostic);
   assert.deepEqual(restarted.getRollingCOPCalculator().exportData(), store.rolling_cop_data);
+  assert.equal(restarted.getRollingCOPCalculator().getDailyCOP().averageCOP, values.adlar_cop_daily);
+  assert.equal(values.adlar_cop_daily, values.adlar_cop);
+});
+
+test('Modbus stores the averages on shutdown and retries a failed write', async (context) => {
+  let now = Date.UTC(2026, 11, 17, 9);
+  context.mock.method(Date, 'now', () => now);
+  const { device, store, set } = makeDevice();
+  const running = new ModbusCOPService({ device });
+  await running.processSnapshot(measurement, set);
+  now += 10_000;
+  await running.processSnapshot(measurement, set);
+  assert.equal(store.rolling_cop_data, undefined);
+
+  const { setStoreValue } = device;
+  device.setStoreValue = async () => {
+    throw new Error('Temporary store failure');
+  };
+  await running.save();
+  assert.equal(store.rolling_cop_data, undefined);
+  device.setStoreValue = setStoreValue;
+  await running.save();
+  assert.equal(store.rolling_cop_data.hours[0][3], 10);
 });
 
 test('Modbus waits for storage and retries a failed last-COP write on a later poll', async () => {
