@@ -99,7 +99,9 @@ for (const [name, { open, writes, page }] of Object.entries(DASHBOARDS)) {
       const script = await send(dashboard.port, '/access-code.js', { method: 'GET' });
       assert.equal(script.status, 200);
       assert.match(script.headers['content-type'], /^text\/javascript/);
-      assert.equal((await send(dashboard.port, '/edited-fields.js', { method: 'GET' })).status, 200);
+      for (const file of ['/edited-fields.js', '/response-stats.js']) {
+        assert.equal((await send(dashboard.port, file, { method: 'GET' })).status, 200, file);
+      }
     } finally {
       await dashboard.stop();
     }
