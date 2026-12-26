@@ -38,6 +38,14 @@ Gebaseerd op ADR-037. Bijgewerkt na implementatie van fase 1, 3 en 4 (release 1.
 
 ---
 
+## Compressortellers
+
+| Store-key | Eigenaar | Semantiek | Auth. source | Capability-herstel | Status |
+|---|---|---|---|---|---|
+| `compressor_counters` | `CompressorTracker` | `engine-state` | `store` | `adlar_compressor_starts_total`, `adlar_compressor_hours_total` — hersteld bij `start()`, plus de startwaarden uit de instellingen | ✅ Correct |
+
+---
+
 ## Kosten
 
 | Store-key | Eigenaar | Semantiek | Auth. source | Capability-herstel | Status |
@@ -77,7 +85,7 @@ Gebaseerd op ADR-037. Bijgewerkt na implementatie van fase 1, 3 en 4 (release 1.
 
 | Store-key | Eigenaar | Semantiek | Auth. source | Capability-herstel | Status |
 |---|---|---|---|---|---|
-| `rolling_cop_data` | `RollingCOPCalculator` | `engine-state` | `store` | Capabilities hersteld bij `initialize()` via `device.ts`; warmte en stroom per klokuur over 30 dagen, elke 5 minuten opgeslagen (3.17.0, meetpunten van oudere versies vervallen) | ✅ Correct |
+| `rolling_cop_data` | `RollingCOPCalculator` | `engine-state` | `store` | Capabilities hersteld bij `initialize()` via `device.ts`; warmte en stroom per klokuur over 30 dagen, elke 5 minuten opgeslagen (3.18.0, meetpunten van oudere versies vervallen) | ✅ Correct |
 | `scop_data` | `SCOPCalculator` | `engine-state` | `store` | Capabilities hersteld bij `initialize()` via `device.ts` | ✅ Correct |
 
 ---
