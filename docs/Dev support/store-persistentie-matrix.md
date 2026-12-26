@@ -38,6 +38,14 @@ Gebaseerd op ADR-037. Bijgewerkt na implementatie van fase 1, 3 en 4 (release 1.
 
 ---
 
+## Compressortellers
+
+| Store-key | Eigenaar | Semantiek | Auth. source | Capability-herstel | Status |
+|---|---|---|---|---|---|
+| `compressor_counters` | `CompressorTracker` | `engine-state` | `store` | `adlar_compressor_starts_total`, `adlar_compressor_hours_total` — hersteld bij `start()`, plus de startwaarden uit de instellingen | ✅ Correct |
+
+---
+
 ## Kosten
 
 | Store-key | Eigenaar | Semantiek | Auth. source | Capability-herstel | Status |

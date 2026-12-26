@@ -34,6 +34,7 @@ needed for daily operation.
 ### Calculated Values
 
 - COP based on Modbus power, water temperature delta and water flow
+- Compressor starts and running hours, counted by the app itself
 - External power, flow, ambient, indoor temperature, energy prices, solar power, solar radiation and wind data can be supplied via flow cards
 - Threshold, alert and fault flow cards are available for monitored Modbus values
 
@@ -99,6 +100,10 @@ Use the expert dashboard with care. Writing to Modbus registers can change heat 
 The building model accounts for the time between the heat the heat pump delivers and the heat that reaches the room. Under **Building Model Learning**, set **Emitter System** (radiators or floor heating) and **Buffer Tank** (litres) as the start value; the model then learns the delay itself and shows it as **ML Emitter Delay**. Example: radiators with a 120-litre buffer tank start at 150 minutes. With a buffer tank or floor heating, set both before changing the building profile: without them, the thermal mass and time constant appear too large.
 
 Full explanation: [Configuration guide (EN)](https://github.com/hhi/org.hhi.adlar-heatpump/blob/main/docs/setup/advanced-settings/CONFIGURATION_GUIDE.en.md#emitter-system-and-buffer-tank-v370) · [Configuratiegids (NL)](https://github.com/hhi/org.hhi.adlar-heatpump/blob/main/docs/setup/advanced-settings/CONFIGURATION_GUIDE.nl.md#afgiftesysteem-en-buffervat-v370).
+
+### Compressor counters: starting values (v3.18.0+)
+
+The heat pump does not report how often the compressor started or how long it ran. The app therefore counts from the moment the sensors **Compressor starts (total)** and **Compressor running hours (total)** appeared. Under **Compressor counters: starting values**, enter what the heat pump had done before that; it is added to the totals. If you know today's total, enter that total minus what the app has counted itself. You can correct it at any time. Insights shows the added amount as a one-time jump. Time without a connection does not count as running time, so the app can end up slightly lower than the heat pump itself.
 
 ## Practical Notes
 

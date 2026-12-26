@@ -61,6 +61,8 @@ Alle registers hieronder worden in de huidige transportlaag gelezen als **FC03 h
 | `adlar_sterilization` | sensor | `0x0001` | read only | running status 2 sterilization bit |
 | `adlar_compressor_on` | sensor | `0x0040` | read only | derived: compressor frequency > 0 |
 | `adlar_state_compressor_state` | sensor | `0x0040` | read only | derived: compressor frequency > 0 |
+| `adlar_compressor_starts_total` | sensor | `0x0040` | read only | derived: counted by `CompressorTracker`, plus the starting value from the settings |
+| `adlar_compressor_hours_total` | sensor | `0x0040` | read only | derived: counted by `CompressorTracker`, plus the starting value from the settings |
 | `adlar_state_defrost_state` | sensor | `0x0000` | read only | defrost bit |
 | `alarm_generic` | alarm/default | `0x0002`-`0x0004` | read only | active faults present |
 | `adlar_fault` | sensor | `0x0002`-`0x0004` | read only | decoded fault count |
