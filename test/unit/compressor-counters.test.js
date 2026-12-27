@@ -339,6 +339,7 @@ test('counts from the fast snapshots and keeps the count when the device stops',
         control: {},
         power: { inputVoltageV: 230, inputCurrentA: 5 },
         sensors: {},
+        version: {},
         status: { activeFaults: [], compressorOn, defrosting: false },
       });
     }
