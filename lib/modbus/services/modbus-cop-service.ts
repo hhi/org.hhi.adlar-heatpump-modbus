@@ -12,6 +12,7 @@ import {
   type COPDataSources,
 } from '../../shared/services/cop-calculator';
 import { RollingCOPCalculator, toCOPSample } from '../../shared/services/rolling-cop-calculator';
+import { THERMAL_POWER, thermalPowerSensorValue } from '../../shared/water-heat';
 import { formatCopMethodDisplay } from '../../shared/utils/cop-method-display';
 import { SCOPCalculator, type COPMeasurement } from './scop-calculator';
 
@@ -20,6 +21,7 @@ type COPStoreKey = 'latest_cop_measurement' | 'rolling_cop_data' | 'scop_data';
 
 interface ModbusCOPServiceOptions {
   isExternalCapabilityFresh?: (capabilityId: string) => boolean;
+  onHeat?: (heatWh: number) => void;
   device: Homey.Device;
   logger?: (message: string, ...args: unknown[]) => void;
 }
@@ -69,6 +71,7 @@ export class ModbusCOPService {
         triggerFlowCard: (cardId, tokens, state) => this.triggerFlowCard(cardId, tokens, state),
         getCapabilityValue: (capability) => this.device.getCapabilityValue(capability),
       },
+      onHeat: options.onHeat,
     });
     this.scopCalc = new SCOPCalculator(this.device);
   }
@@ -137,6 +140,7 @@ export class ModbusCOPService {
     if (this.stopped) return;
     const generation = ++this.snapshotGeneration;
     const data = this.gatherDeviceDataSources(snap);
+    this.updateThermalPower(data, snap, set);
     // An explicit zero from an external meter must not fall through to an internal estimate.
     if (data.electricalPower === 0) {
       this.diagnostic = describeCOP({ cop: 0, method: 'insufficient_data', isOutlier: false }, data);
@@ -177,6 +181,13 @@ export class ModbusCOPService {
     set('adlar_cop', diagnostic.acceptedCOP);
     set('adlar_cop_method', methodDisplay);
     await this.writePendingData();
+  }
+
+  private updateThermalPower(data: COPDataSources, snap: DataSnapshot, set: CapabilitySetter): void {
+    const power = thermalPowerSensorValue(data, snap.status.compressorOn && !snap.status.defrosting);
+    if (this.device.hasCapability(THERMAL_POWER) && this.device.getCapabilityValue(THERMAL_POWER) !== power) {
+      set(THERMAL_POWER, power);
+    }
   }
 
   private gatherDeviceDataSources(snap: DataSnapshot): COPDataSources {
