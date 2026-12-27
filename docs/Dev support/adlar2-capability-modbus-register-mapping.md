@@ -62,8 +62,12 @@ Alle registers hieronder worden in de huidige transportlaag gelezen als **FC03 h
 | `adlar_compressor_on` | sensor | `0x0040` | read only | derived: compressor frequency > 0 |
 | `adlar_state_compressor_state` | sensor | `0x0040` | read only | derived: compressor frequency > 0 |
 | `adlar_compressor_starts_total` | sensor | `0x0040` | read only | derived: counted by `CompressorTracker`, plus the starting value from the settings |
+| `adlar_compressor_starts_24h` | sensor | `0x0040` | read only | derived: starts of the last 24 hours, counted by `CompressorTracker` |
 | `adlar_compressor_hours_total` | sensor | `0x0040` | read only | derived: counted by `CompressorTracker`, plus the starting value from the settings |
+| `adlar_thermal_power` | sensor | - | read only | derived: water flow x (outlet - inlet); 0 while defrosting or standing still, empty without a measurement or above 40 kW |
+| `adlar_heat_total` | sensor | - | read only | derived: same measurements as the average COP, defrosting is subtracted |
 | `adlar_state_defrost_state` | sensor | `0x0000` | read only | defrost bit |
+| `adlar_state_oil_return` | sensor | `0x0000` | read only | running status 1 oil return bit (bit 4), after two equal measurements |
 | `alarm_generic` | alarm/default | `0x0002`-`0x0004` | read only | active faults present |
 | `adlar_fault` | sensor | `0x0002`-`0x0004` | read only | decoded fault count |
 | `adlar_fault_1` | sensor | `0x0002` | read only | fault state 1 |

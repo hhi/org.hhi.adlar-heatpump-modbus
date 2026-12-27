@@ -42,7 +42,7 @@ Gebaseerd op ADR-037. Bijgewerkt na implementatie van fase 1, 3 en 4 (release 1.
 
 | Store-key | Eigenaar | Semantiek | Auth. source | Capability-herstel | Status |
 |---|---|---|---|---|---|
-| `compressor_counters` | `CompressorTracker` | `engine-state` | `store` | `adlar_compressor_starts_total`, `adlar_compressor_hours_total` — hersteld bij `start()`, plus de startwaarden uit de instellingen | ✅ Correct |
+| `compressor_counters` | `CompressorTracker` | `engine-state` | `store` | `adlar_compressor_starts_total`, `adlar_compressor_starts_24h`, `adlar_compressor_hours_total`, `adlar_heat_total` — hersteld bij `start()`, plus de startwaarden uit de instellingen | ✅ Correct |
 
 ---
 

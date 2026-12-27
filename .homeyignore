@@ -10,3 +10,9 @@ plans/*
 .github/*
 test/*
 tsconfig.eslint.json
+ADR/*
+GEMINI.md
+test-network-stability.sh
+tmp/*
+scripts/*
+npm-run-simulated.txt
