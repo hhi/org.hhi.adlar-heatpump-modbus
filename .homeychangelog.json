@@ -1,5 +1,5 @@
 {
-  "3.19.0": {
+  "3.19.1": {
     "en": "New sensors show the heat output, the total delivered heat and the compressor starts of the last 24 hours. A sensor, live monitoring, the widget and Flow cards now show when the heat pump returns oil to the compressor. Live monitoring and the widget now show 0 kW heat output while defrosting or standing still.",
     "nl": "Nieuwe sensoren tonen de warmteafgifte, de totaal geleverde warmte en de compressorstarts van de afgelopen 24 uur. Een sensor, live monitoring, de widget en flowkaarten laten nu zien wanneer de warmtepomp olie terugvoert naar de compressor. Live monitoring en de widget tonen nu 0 kW warmteafgifte tijdens ontdooien en stilstand.",
     "de": "Neue Sensoren zeigen die Wärmeabgabe, die insgesamt gelieferte Wärme und die Kompressorstarts der letzten 24 Stunden. Ein Sensor, das Live-Monitoring, das Widget und Flow-Karten zeigen jetzt, wann die Wärmepumpe Öl zum Kompressor zurückführt. Live-Monitoring und das Widget zeigen beim Abtauen und im Stillstand jetzt 0 kW Wärmeabgabe.",
