@@ -31,7 +31,6 @@ interface ModbusCOPServiceOptions {
 
 const COP_CAPABILITY_UPDATE_INTERVAL_MS = 5 * 60 * 1000;
 const MIN_ROLLING_GAP_MS = 60 * 1000;
-const SCOP_MEASUREMENT_INTERVAL_MS = 60 * 60 * 1000;
 const SINGLE_PHASE_POWER_MODULE = 1;
 const THREE_PHASE_POWER_MODULE = 2;
 
@@ -62,8 +61,6 @@ export class ModbusCOPService {
   public getCOPDiagnostic(): COPDiagnostic | null {
     return this.diagnostic;
   }
-
-  private lastScopMeasurementMs = 0;
 
   constructor(options: ModbusCOPServiceOptions) {
     this.device = options.device;
@@ -262,8 +259,6 @@ export class ModbusCOPService {
     if (!SCOP_SUPPORTED_METHODS.has(method as COPMeasurement['method'])) return;
     // SCOP places every day in an outdoor temperature bin: without one there is nothing to place
     if (ambientTemperature === null || ambientTemperature === undefined) return;
-    if (now - this.lastScopMeasurementMs < SCOP_MEASUREMENT_INTERVAL_MS) return;
-    this.lastScopMeasurementMs = now;
 
     const compressorFrequency = snap.sensors.compRunningFreq?.value ?? 0;
     const measurement: COPMeasurement = {
@@ -273,6 +268,7 @@ export class ModbusCOPService {
       ambientTemperature,
       loadRatio: Math.min(1, compressorFrequency / 60),
       confidence: result.confidence,
+      runtimeHours: 0, // Counts once the average over the hour is known
     };
     if (this.scopCalc.addCOPMeasurement(measurement)) {
       this.pendingCOPData.set('scop_data', this.scopCalc.exportData());
@@ -296,6 +292,7 @@ export class ModbusCOPService {
     this.rollingCOP.checkAndTriggerCOPChanges(daily?.averageCOP, monthly?.averageCOP);
     this.queueRollingCOP();
 
+    this.scopCalc.applyHourlyCOP(this.rollingCOP.getHourlyCOP());
     const scopResult = this.scopCalc.calculateSCOP();
     if (scopResult) {
       set('adlar_scop', Number(scopResult.scop.toFixed(2)));
