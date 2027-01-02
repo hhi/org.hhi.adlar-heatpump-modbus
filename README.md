@@ -75,7 +75,9 @@ The default port is `8090`. Use the paths below with the address shown in Homey.
 - `/live` groups device capabilities by category and includes a Diagnostics section.
 - `/expert` shows Modbus addresses and P/L parameter IDs with read and write tools.
 - `/changelog` shows the change count, average interval and recommended poll group for each observed register.
+- `/grafieken` shows charts of the last 31 days, with the current and changed settings, totals per day and saving as CSV.
 - `/heating-curve` opens the DIY heating curve editor.
+- `/processchema` shows a live process diagram.
 
 Viewing works without a code. To change a value, enter the access code once per
 browser. You find it in the heat pump's device settings, under
@@ -92,6 +94,7 @@ Use the expert dashboard with care. Writing to Modbus registers can change heat 
 - Dashboard port (default `8090`)
 - Live monitoring address (full dashboard URL, filled in by the app)
 - Live monitoring access code (needed to change values, filled in by the app)
+- Record measured values (on by default): keeps the measured values and changed settings of the last 31 days on this Homey, for the charts; turning it off deletes them
 - Superfast, fast, medium and slow polling intervals
 - Log level
 
