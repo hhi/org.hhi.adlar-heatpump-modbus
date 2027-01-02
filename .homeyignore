@@ -16,3 +16,4 @@ test-network-stability.sh
 tmp/*
 scripts/*
 npm-run-simulated.txt
+**/* 2.*

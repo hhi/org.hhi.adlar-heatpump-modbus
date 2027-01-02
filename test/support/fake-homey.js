@@ -21,6 +21,13 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..', '..');
 const BUILD = path.join(ROOT, '.homeybuild');
 const SPEED = 10;
+const DASHBOARD_PORT = 8090;
+
+// Test files run at the same time, each with its own app: live monitoring gets a free port instead of the default one
+const { listen } = net.Server.prototype;
+net.Server.prototype.listen = function listenOnFreePort(port, ...rest) {
+  return listen.call(this, port === DASHBOARD_PORT ? 0 : port, ...rest);
+};
 
 const sleep = (ms) => new Promise((resolve) => {
   setTimeout(resolve, ms);
@@ -210,15 +217,19 @@ class Device extends SimpleClass {
   }
 }
 
-/** A heat pump on Modbus TCP that answers every register with 0 */
-function startModbusServer() {
+/** A heat pump on Modbus TCP; a register that is not in the map or written before is 0 */
+function startModbusServer(registers) {
   const server = net.createServer((socket) => {
     socket.on('error', () => {});
     socket.on('data', (data) => {
       for (let at = 0; at + 12 <= data.length; at += 6 + data.readUInt16BE(at + 4)) {
         const code = data[at + 7];
         const bytes = code <= 2 ? Math.ceil(data.readUInt16BE(at + 10) / 8) : data.readUInt16BE(at + 10) * 2;
-        const body = code <= 4 ? Buffer.concat([Buffer.from([code, bytes]), Buffer.alloc(bytes)]) : data.subarray(at + 7, at + 12);
+        const values = Buffer.alloc(bytes);
+        const first = data.readUInt16BE(at + 8);
+        if (code === 3 || code === 4) for (let i = 0; i < bytes / 2; i++) values.writeUInt16BE(registers.get(first + i) ?? 0, i * 2);
+        if (code === 6) registers.set(first, data.readUInt16BE(at + 10));
+        const body = code <= 4 ? Buffer.concat([Buffer.from([code, bytes]), values]) : data.subarray(at + 7, at + 12);
         const header = Buffer.from(data.subarray(at, at + 7));
         header.writeUInt16BE(body.length + 1, 4);
         socket.write(Buffer.concat([header, body]));
@@ -287,7 +298,9 @@ function createHomey() {
     }
     if (!cards[id]) {
       cards[id] = Object.assign(new EventEmitter(), {
-        registerRunListener() {
+        /** What Homey does when a Flow gets to this card: `run(args)` */
+        registerRunListener(listener) {
+          this.run = listener;
           return this;
         },
         registerArgumentAutocompleteListener() {
@@ -343,7 +356,8 @@ function settingsOf(manifest, driverId) {
 
 class FakeHomey {
   async start() {
-    this.server = await startModbusServer();
+    this.registers = new Map();
+    this.server = await startModbusServer(this.registers);
     this.homey = createHomey();
     FakeSdk.manifest = this.homey.manifest;
     const { WeatherForecastService } = require(path.join(BUILD, 'lib/shared/services/weather-forecast-service'));
